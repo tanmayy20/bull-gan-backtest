@@ -222,3 +222,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 data/
+
+# large per-day backtest output (regenerate with scripts/run_backtest.py)
+results/*_daily.csv

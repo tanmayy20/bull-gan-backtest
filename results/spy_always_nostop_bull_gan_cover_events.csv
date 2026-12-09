@@ -1,0 +1,233 @@
+date,action,detail,pnl
+2008-01-02,open,+1C149 +1P149 -1P151 -1C153,0.0
+2008-01-18,roll,covered_call 153 -> 139,571.25
+2008-06-23,roll,covered_call 139 -> 134,445.0
+2008-07-03,close (missing data),,92.0
+2008-07-07,open,+1C126 +1P126 -1P127 -1C129,0.0
+2008-07-08,protect reset,protective_put 126 -> 128,0.0
+2008-07-23,protect reset,protective_put 128 -> 129,0.0
+2008-08-08,protect reset,protective_put 129 -> 130,0.0
+2008-08-11,protect reset,protective_put 130 -> 131,0.0
+2008-09-18,roll,covered_call 129 -> 123,410.0
+2008-10-07,roll,covered_call 123 -> 103,500.25
+2008-10-09,roll,covered_call 103 -> 100,330.0
+2008-10-10,close (missing data),,675.25
+2008-10-13,open,+1C101 +1P101 -1P102 -1C103,0.0
+2008-10-15,roll,covered_call 103 -> 100,370.0
+2008-11-21,roll,covered_call 100 -> 102,282.5
+2009-02-17,roll,covered_call 102 -> 80,293.75
+2009-02-23,close (missing data),,-29.5
+2009-02-24,open,+1C77 +1P77 -1P78 -1C78,0.0
+2009-03-02,roll,covered_call 78 -> 71,316.25
+2009-03-18,protect reset,protective_put 77 -> 79,0.0
+2009-03-23,roll,long_call 77 -> 82,285.0
+2009-03-23,protect reset,protective_put 79 -> 81,0.0
+2009-03-26,protect reset,protective_put 81 -> 82,0.0
+2009-03-26,roll,short_put 78 -> 83,300.0
+2009-04-02,protect reset,protective_put 82 -> 83,0.0
+2009-04-15,protect reset,protective_put 83 -> 84,0.0
+2009-04-16,protect reset,protective_put 84 -> 86,0.0
+2009-04-29,protect reset,protective_put 86 -> 87,0.0
+2009-05-04,roll,long_call 82 -> 90,397.5
+2009-05-04,protect reset,protective_put 87 -> 90,0.0
+2009-05-05,roll,short_put 83 -> 91,395.0
+2009-05-06,protect reset,protective_put 90 -> 91,0.0
+2009-05-08,protect reset,protective_put 91 -> 92,0.0
+2009-06-02,protect reset,protective_put 92 -> 94,0.0
+2009-06-11,roll,short_put 91 -> 95,333.75
+2009-07-21,protect reset,protective_put 94 -> 95,0.0
+2009-07-23,protect reset,protective_put 95 -> 97,0.0
+2009-07-27,protect reset,protective_put 97 -> 98,0.0
+2009-08-03,roll,long_call 90 -> 100,367.5
+2009-08-03,roll,short_put 95 -> 101,360.0
+2009-08-04,protect reset,protective_put 98 -> 100,0.0
+2009-08-13,protect reset,protective_put 100 -> 101,0.0
+2009-08-21,protect reset,protective_put 101 -> 102,0.0
+2009-08-27,protect reset,protective_put 102 -> 103,0.0
+2009-09-10,protect reset,protective_put 103 -> 104,0.0
+2009-09-15,protect reset,protective_put 104 -> 105,0.0
+2009-09-16,protect reset,protective_put 105 -> 107,0.0
+2009-09-16,roll,short_put 101 -> 107,380.0
+2009-10-14,roll,long_call 100 -> 109,450.0
+2009-10-14,protect reset,protective_put 107 -> 109,0.0
+2009-11-02,close (dte),,-1267.5
+2009-11-03,open,+1C104 +1P103 -1P105 -1C106,0.0
+2009-11-04,protect reset,protective_put 103 -> 104,0.0
+2009-11-05,protect reset,protective_put 104 -> 106,0.0
+2009-11-09,protect reset,protective_put 106 -> 108,0.0
+2009-11-11,protect reset,protective_put 108 -> 109,0.0
+2009-11-16,protect reset,protective_put 109 -> 110,0.0
+2009-12-14,protect reset,protective_put 110 -> 111,0.0
+2009-12-22,roll,short_put 105 -> 112,435.0
+2009-12-24,roll,long_call 104 -> 112,382.5
+2010-01-04,protect reset,protective_put 111 -> 112,0.0
+2010-01-07,protect reset,protective_put 112 -> 113,0.0
+2010-01-14,protect reset,protective_put 113 -> 114,0.0
+2010-03-16,protect reset,protective_put 114 -> 115,0.0
+2010-03-16,roll,short_put 112 -> 117,414.0
+2010-03-17,protect reset,protective_put 115 -> 116,0.0
+2010-04-01,protect reset,protective_put 116 -> 117,0.0
+2010-04-05,protect reset,protective_put 117 -> 118,0.0
+2010-04-09,protect reset,protective_put 118 -> 119,0.0
+2010-04-14,protect reset,protective_put 119 -> 120,0.0
+2010-04-23,protect reset,protective_put 120 -> 121,0.0
+2010-06-29,roll,covered_call 106 -> 114,357.5
+2010-08-02,close (dte),,90.5
+2010-08-03,open,+1C99 +1P90 -1P115 -1C130,0.0
+2010-10-25,roll,short_put 115 -> 121,455.25
+2010-11-02,roll,long_call 99 -> 107,475.0
+2010-11-03,protect reset,protective_put 90 -> 102,0.0
+2010-12-17,roll,short_put 121 -> 126,418.75
+2010-12-22,roll,long_call 107 -> 115,426.0
+2011-01-12,protect reset,protective_put 102 -> 114,0.0
+2011-02-07,roll,short_put 126 -> 133,471.75
+2011-02-08,roll,long_call 115 -> 125,454.5
+2011-04-04,protect reset,protective_put 114 -> 122,0.0
+2011-04-28,protect reset,protective_put 122 -> 128,0.0
+2011-05-02,close (dte),,1929.25
+2011-05-03,open,+1C122 +1P114 -1P138 -1C150,0.0
+2012-01-25,protect reset,protective_put 114 -> 123,0.0
+2012-01-25,roll,short_put 138 -> 133,463.75
+2012-01-30,close (dte),,-430.75
+2012-01-31,open,+1C117 +1P105 -1P135 -1C150,0.0
+2012-03-13,roll,short_put 135 -> 143,481.5
+2012-03-15,roll,long_call 117 -> 127,668.5
+2012-03-26,protect reset,protective_put 105 -> 121,0.0
+2012-09-07,protect reset,protective_put 121 -> 131,0.0
+2012-09-13,roll,short_put 143 -> 147,766.25
+2012-11-20,close (dte),,582.25
+2012-11-21,open,+1C126 +1P116 -1P143 -1C155,0.0
+2013-01-17,roll,long_call 126 -> 135,642.0
+2013-01-17,roll,short_put 143 -> 151,517.25
+2013-01-28,protect reset,protective_put 116 -> 130,0.0
+2013-03-11,roll,long_call 135 -> 145,524.0
+2013-03-14,roll,short_put 151 -> 160,552.5
+2013-05-03,protect reset,protective_put 130 -> 144,0.0
+2013-05-08,roll,long_call 145 -> 153,569.0
+2013-07-10,roll,short_put 160 -> 166,552.25
+2013-08-01,protect reset,protective_put 144 -> 156,0.0
+2013-09-18,roll,long_call 153 -> 166,678.25
+2013-10-17,protect reset,protective_put 156 -> 164,0.0
+2013-10-17,roll,short_put 166 -> 174,580.25
+2013-10-22,close (dte),,2096.25
+2013-10-23,open,+1C160 +1P150 -1P177 -1C190,0.0
+2013-12-31,roll,long_call 160 -> 170,819.5
+2014-02-14,roll,short_put 177 -> 186,624.5
+2014-02-18,protect reset,protective_put 150 -> 164,0.0
+2014-05-21,protect reset,protective_put 164 -> 174,0.0
+2014-06-04,roll,short_put 186 -> 194,650.0
+2014-06-06,roll,long_call 170 -> 188,686.25
+2014-06-18,protect reset,protective_put 174 -> 184,0.0
+2014-08-01,close (dte),,1757.25
+2014-08-04,open,+1C178 +1P165 -1P197 -1C210,0.0
+2014-11-10,roll,long_call 178 -> 190,711.0
+2014-11-18,roll,short_put 197 -> 205,689.75
+2014-11-21,protect reset,protective_put 165 -> 184,0.0
+2015-04-09,protect reset,protective_put 184 -> 195,0.0
+2015-04-22,roll,short_put 205 -> 211,727.5
+2015-05-01,close (dte),,1654.5
+2015-05-04,open,+1C190 +1P180 -1P215 -1C230,0.0
+2016-02-01,close (dte),,-2527.5
+2016-02-02,open,+1C170 +1P160 -1P195 -1C210,0.0
+2016-03-07,roll,long_call 170 -> 185,703.25
+2016-03-16,roll,short_put 195 -> 205,721.25
+2016-04-14,protect reset,protective_put 160 -> 180,0.0
+2016-06-08,roll,long_call 185 -> 198,741.5
+2016-07-08,roll,short_put 205 -> 215,752.25
+2016-08-05,protect reset,protective_put 180 -> 197,0.0
+2016-11-15,protect reset,protective_put 197 -> 206,0.0
+2016-11-15,roll,short_put 215 -> 219,730.5
+2016-11-21,close (dte),,2329.0
+2016-11-22,open,+1C200 +1P185 -1P225 -1C240,0.0
+2017-02-13,roll,long_call 200 -> 216,860.25
+2017-02-13,roll,short_put 225 -> 236,799.5
+2017-02-14,protect reset,protective_put 185 -> 205,0.0
+2017-06-02,protect reset,protective_put 205 -> 223,0.0
+2017-06-13,roll,short_put 236 -> 245,815.25
+2017-06-19,roll,long_call 216 -> 233,824.5
+2017-09-15,protect reset,protective_put 223 -> 235,0.0
+2017-10-16,close (dte),,2488.0
+2017-10-17,open,+1C239 +1P226 -1P261 -1C275,0.0
+2018-01-02,roll,long_call 239 -> 252,1100.25
+2018-01-10,protect reset,protective_put 226 -> 248,0.0
+2018-01-22,roll,short_put 261 -> 285,952.25
+2018-01-26,roll,long_call 252 -> 269,1541.0
+2018-07-09,protect reset,protective_put 248 -> 263,0.0
+2018-07-30,close (dte),,1526.75
+2018-07-31,open,+1C262 +1P248 -1P289 -1C305,0.0
+2019-03-13,protect reset,protective_put 248 -> 262,0.0
+2019-04-15,protect reset,protective_put 262 -> 275,0.0
+2019-04-23,roll,short_put 289 -> 295,1288.0
+2019-04-29,close (dte),,1217.0
+2019-04-30,open,+1C278 +1P261 -1P304 -1C320,0.0
+2019-11-08,protect reset,protective_put 261 -> 282,0.0
+2019-11-15,roll,short_put 304 -> 315,1098.25
+2019-11-27,roll,long_call 278 -> 301,1158.75
+2019-12-23,protect reset,protective_put 282 -> 299,0.0
+2020-01-16,roll,long_call 301 -> 319,1187.75
+2020-01-17,protect reset,protective_put 299 -> 314,0.0
+2020-01-31,close (dte),,2229.0
+2020-02-03,open,+1C301 +1P281 -1P334 -1C356,0.0
+2020-03-16,close (missing data),,-4810.5
+2020-03-17,open,+1C210 +1P190 -1P271 -1C309,0.0
+2020-04-14,roll,long_call 210 -> 243,1892.25
+2020-04-14,roll,short_put 271 -> 294,2081.75
+2020-04-29,protect reset,protective_put 190 -> 234,0.0
+2020-05-27,roll,short_put 294 -> 311,1101.5
+2020-06-02,roll,long_call 243 -> 270,1623.75
+2020-08-03,protect reset,protective_put 234 -> 274,0.0
+2020-08-04,roll,short_put 311 -> 336,1158.75
+2020-08-07,roll,long_call 270 -> 297,2082.25
+2020-11-05,roll,short_put 336 -> 354,1226.0
+2020-11-09,roll,long_call 297 -> 322,1373.75
+2020-11-09,protect reset,protective_put 274 -> 310,0.0
+2020-12-28,protect reset,protective_put 310 -> 337,0.0
+2020-12-28,roll,short_put 354 -> 374,1338.0
+2020-12-31,roll,long_call 322 -> 347,1394.75
+2021-01-19,close (dte),,5835.0
+2021-01-20,open,+1C335 +1P315 -1P392 -1C430,0.0
+2021-04-05,roll,long_call 335 -> 366,1430.75
+2021-04-05,roll,short_put 392 -> 412,1483.25
+2021-05-07,protect reset,protective_put 315 -> 362,0.0
+2021-07-01,roll,long_call 366 -> 395,1723.0
+2021-07-09,roll,short_put 412 -> 439,1474.0
+2021-08-27,protect reset,protective_put 362 -> 401,0.0
+2021-08-30,roll,long_call 395 -> 420,1646.75
+2021-11-02,roll,short_put 439 -> 463,1541.75
+2021-11-03,protect reset,protective_put 401 -> 430,0.0
+2021-11-22,close (dte),,4974.25
+2021-11-23,open,+1C410 +1P385 -1P480 -1C525,0.0
+2022-09-06,close (missing data),,-10324.75
+2022-09-07,open,+1C355 +1P335 -1P420 -1C470,0.0
+2023-04-03,protect reset,protective_put 335 -> 372,0.0
+2023-06-01,roll,short_put 420 -> 430,3260.25
+2023-06-05,protect reset,protective_put 372 -> 400,0.0
+2023-06-13,roll,long_call 355 -> 423,1612.25
+2023-07-03,protect reset,protective_put 400 -> 423,0.0
+2023-07-17,close (dte),,5548.5
+2023-07-18,open,+1C434 +1P412 -1P483 -1C515,0.0
+2024-01-10,protect reset,protective_put 412 -> 446,0.0
+2024-01-19,roll,short_put 483 -> 495,1929.25
+2024-02-02,roll,long_call 434 -> 479,1882.75
+2024-02-22,protect reset,protective_put 446 -> 477,0.0
+2024-03-20,roll,long_call 479 -> 505,1965.5
+2024-04-29,close (dte),,3898.25
+2024-04-30,open,+1C481 +1P455 -1P535 -1C575,0.0
+2024-05-15,roll,long_call 481 -> 515,1781.0
+2024-06-12,roll,short_put 535 -> 570,1930.75
+2024-06-28,protect reset,protective_put 455 -> 503,0.0
+2024-07-15,roll,long_call 515 -> 542,2299.25
+2024-11-06,protect reset,protective_put 503 -> 550,0.0
+2024-11-06,roll,short_put 570 -> 605,2214.0
+2024-11-26,roll,long_call 542 -> 575,2022.25
+2025-01-23,protect reset,protective_put 550 -> 581,0.0
+2025-01-30,close (dte),,5482.75
+2025-01-31,open,+1C570 +1P540 -1P635 -1C680,0.0
+2025-07-28,roll,short_put 635 -> 655,2127.25
+2025-08-13,protect reset,protective_put 540 -> 590,0.0
+2025-09-09,roll,long_call 570 -> 625,2180.5
+2025-10-24,protect reset,protective_put 590 -> 635,0.0
+2025-10-27,roll,long_call 625 -> 660,2515.0
+2025-11-17,close (dte),,4881.25
+2025-11-18,open,+1C610 +1P570 -1P705 -1C770,0.0
+2025-12-12,close (end),,1763.0
