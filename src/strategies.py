@@ -64,5 +64,7 @@ DEFAULT_PARAMS = {
     # Execution: fill at mid +/- spread_frac * (ask - bid).
     # 0 = mid, 0.5 = at the bid/ask. 0.25 is a realistic limit-order fill.
     "spread_frac": 0.25,
+    # every leg must be within this distance of its target delta at entry
+    "delta_tol": 0.15,
     "multiplier": 100,
 }

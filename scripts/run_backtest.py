@@ -8,6 +8,7 @@ Examples (from the repo root):
 from __future__ import annotations
 
 import argparse
+import gc
 import sys
 import time
 from pathlib import Path
@@ -97,6 +98,8 @@ def main() -> None:
         fmt["costs_usd"] = show["costs_usd"].map(lambda v: f"{v:,.0f}")
         print(fmt.to_string())
         print(f"({time.time() - t0:.0f}s)")
+        del chain, bt, res, d, tr  # free this ticker's option chain before the next
+        gc.collect()
 
     pd.concat(all_summaries).to_csv(RESULTS / f"summary_{args.mode}{args.tag}.csv", index=False)
 

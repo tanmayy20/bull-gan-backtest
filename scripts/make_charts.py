@@ -91,8 +91,41 @@ def payoff_chart():
     print("saved payoff_bull_gan_aapl.png")
 
 
+def stocks_bar_chart():
+    """Bull Gan vs owning the shares on each stock (always invested, no stop)."""
+    path = RES / "summary_always_stocks_nostop.csv"
+    if not path.exists():
+        return
+    d = pd.read_csv(path)
+    tick = ["AAPL", "MSFT", "AVGO", "GOOGL", "JPM"]
+    fig, axes = plt.subplots(1, 3, figsize=(13, 4.4))
+    panels = [("annual_return", "Annual return"), ("worst_trade_ret", "Worst single trade"),
+              ("ret_on_capital", "Return on capital at risk (per trade)")]
+    x = np.arange(len(tick))
+    for ax, (col, title) in zip(axes, panels):
+        for j, (s, lab) in enumerate([("stock", "100 shares"), ("bull_gan", "Bull Gan"),
+                                      ("bull_gan_cover", "Bull Gan Cover")]):
+            v = [d[(d.ticker == t) & (d.strategy == s)][col].iloc[0] for t in tick]
+            ax.bar(x + (j - 1) * 0.27, v, 0.27, color=COLORS[s if s != "stock" else "stock"], label=lab)
+        ax.set_xticks(x, tick)
+        ax.axhline(0, color="#5f6368", lw=0.8)
+        style(ax)
+        ax.set_title(title, loc="left", fontsize=11, fontweight="bold")
+    axes[0].legend(frameon=False, fontsize=9)
+    fig.suptitle("Single stocks 2008-2025: always invested, no stop (OptionMetrics data)",
+                 x=0.01, ha="left", fontsize=13, fontweight="bold")
+    fig.tight_layout()
+    fig.savefig(RES / "stocks_bull_gan_vs_shares.png", dpi=150)
+    plt.close(fig)
+    print("saved stocks_bull_gan_vs_shares.png")
+
+
 if __name__ == "__main__":
     payoff_chart()
     for t in ["qqq", "spy"]:
         equity_chart(t, "signal", "", f"{t.upper()}: entry filter on, 50% stop (rules as written)")
         equity_chart(t, "always", "_nostop", f"{t.upper()}: always invested, no stop (pure structure test)")
+    for t in ["aapl", "msft", "avgo", "googl", "jpm"]:
+        equity_chart(t, "always", "_stocks_nostop", f"{t.upper()}: always invested, no stop (pure structure test)")
+        equity_chart(t, "signal", "_stocks", f"{t.upper()}: entry filter on, 50% stop (rules as written)")
+    stocks_bar_chart()

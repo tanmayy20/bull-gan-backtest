@@ -1,21 +1,17 @@
 date,action,detail,pnl
 2008-01-02,open,+2C149 -1C151,0.0
-2008-04-08,close (missing data),,-678.75
-2008-04-09,open,+2C137 -1C139,0.0
-2008-05-15,roll,long_calls 137 -> 144,477.5
-2008-07-30,close (missing data),,-398.5
-2008-07-31,open,+2C128 -1C129,0.0
-2008-10-10,close (missing data),,-693.75
-2008-10-13,open,+2C101 -1C102,0.0
-2009-02-23,close (missing data),,-996.0
-2009-02-24,open,+2C77 -1C78,0.0
-2009-03-23,roll,long_calls 77 -> 82,570.0
+2008-09-29,close (missing data),,-1310.93
+2008-09-30,open,+2C110 -1C122,0.0
+2009-03-11,close (missing data),,-2276.85
+2009-03-12,open,+2C75 -1C76,0.0
+2009-03-17,roll,long_calls 75 -> 78,322.5
+2009-03-23,roll,long_calls 78 -> 82,615.0
 2009-04-09,roll,long_calls 82 -> 85,350.0
 2009-05-04,roll,long_calls 85 -> 90,370.0
 2009-07-24,roll,long_calls 90 -> 97,380.0
 2009-08-13,roll,long_calls 97 -> 101,405.0
 2009-09-16,roll,long_calls 101 -> 107,505.0
-2009-11-02,close (dte),,298.5
+2009-11-02,close (dte),,373.5
 2009-11-03,open,+2C104 -1C105,0.0
 2009-11-09,roll,long_calls 104 -> 109,480.0
 2010-03-23,roll,long_calls 109 -> 117,441.0

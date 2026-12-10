@@ -1,0 +1,101 @@
+date,action,detail,pnl
+2009-11-02,open,+1C35 +1P30 -1P50,0.0
+2009-11-25,close (stop),,-171.5
+2009-11-30,open,+1C35 +1P30 -1P45,0.0
+2009-12-17,close (stop),,-297.0
+2009-12-18,open,+1C35 +1P30 -1P45,0.0
+2010-01-22,close (stop),,-247.25
+2010-04-28,open,+1C35 +1P30 -1P50,0.0
+2010-05-06,close (stop),,-228.5
+2011-03-17,open,+1C37.5 +1P35 -1P47.5,0.0
+2011-05-13,close (stop),,-281.25
+2011-05-17,open,+1C35 +1P35 -1P45,0.0
+2011-06-06,close (stop),,-353.75
+2012-05-07,open,+1C32 +1P30 -1P45,0.0
+2012-05-11,close (stop),,-524.5
+2013-04-01,open,+1C42 +1P40 -1P50,0.0
+2013-05-15,roll,long_call 42 -> 46,242.5
+2013-05-17,roll,short_put 50 -> 52.5,270.0
+2013-05-28,protect reset,protective_put 40 -> 46,0.0
+2013-07-10,roll,long_call 46 -> 50,318.75
+2013-07-18,roll,short_put 52.5 -> 57.5,215.0
+2013-10-21,protect reset,protective_put 46 -> 49,0.0
+2013-11-19,close (dte),,926.5
+2014-01-28,open,+1C50 +1P45 -1P55,0.0
+2014-03-20,roll,short_put 55 -> 60,216.0
+2014-03-24,roll,long_call 50 -> 55,378.75
+2014-03-24,protect reset,protective_put 45 -> 50,0.0
+2014-05-06,close (stop),,-248.25
+2014-07-18,open,+1C50 +1P45 -1P57.5,0.0
+2014-12-05,roll,long_call 50 -> 55,340.0
+2014-12-05,roll,short_put 57.5 -> 62.5,221.25
+2015-01-15,close (stop),,-325.5
+2015-07-09,open,+1C55 +1P52.5 -1P67.5,0.0
+2015-08-24,close (stop),,-647.75
+2015-08-27,open,+1C55 +1P52.5 -1P65,0.0
+2015-09-18,close (stop),,-427.75
+2017-03-22,open,+1C77.5 +1P72.5 -1P87.5,0.0
+2017-05-17,close (stop),,-414.75
+2017-05-19,open,+1C75 +1P70 -1P87.5,0.0
+2017-05-31,close (stop),,-411.0
+2017-06-01,open,+1C70 +1P70 -1P85,0.0
+2017-06-14,roll,long_call 70 -> 75,308.75
+2017-06-29,roll,short_put 85 -> 92.5,312.5
+2017-07-05,roll,long_call 75 -> 82.5,543.75
+2017-07-25,protect reset,protective_put 70 -> 80,0.0
+2017-10-02,roll,short_put 92.5 -> 97.5,385.0
+2017-10-20,roll,long_call 82.5 -> 90,378.75
+2017-10-26,protect reset,protective_put 80 -> 90,0.0
+2017-12-04,roll,short_put 97.5 -> 110,396.75
+2017-12-06,roll,long_call 90 -> 95,403.75
+2018-01-09,protect reset,protective_put 90 -> 97.5,0.0
+2018-01-10,roll,long_call 95 -> 100,425.0
+2018-01-22,roll,short_put 110 -> 115,426.25
+2018-01-24,roll,long_call 100 -> 105,471.25
+2018-01-26,protect reset,protective_put 97.5 -> 105,0.0
+2018-04-16,close (dte),,2736.75
+2018-05-04,open,+1C95 +1P90 -1P110,0.0
+2018-06-27,close (stop),,-640.0
+2020-01-28,open,+1C115 +1P110 -1P135,0.0
+2020-02-25,close (stop),,-927.5
+2020-02-26,open,+1C105 +1P105 -1P130,0.0
+2020-02-28,close (stop),,-1458.75
+2021-06-16,open,+1C135 +1P125 -1P160,0.0
+2021-06-18,close (stop),,-1050.0
+2021-06-21,open,+1C130 +1P120 -1P155,0.0
+2021-08-27,roll,short_put 155 -> 165,688.75
+2021-09-27,roll,long_call 130 -> 145,1236.25
+2021-10-07,protect reset,protective_put 120 -> 140,0.0
+2021-10-22,roll,short_put 165 -> 175,577.5
+2022-01-20,close (stop),,-727.25
+2023-08-18,open,+1C130 +1P125 -1P155,0.0
+2023-10-23,close (stop),,-1038.75
+2023-11-03,open,+1C125 +1P120 -1P150,0.0
+2023-11-20,roll,short_put 150 -> 160,528.75
+2023-11-29,roll,long_call 125 -> 140,810.0
+2023-11-30,protect reset,protective_put 120 -> 135,0.0
+2023-12-19,roll,short_put 160 -> 170,600.0
+2023-12-27,roll,long_call 140 -> 155,1180.0
+2024-01-08,protect reset,protective_put 135 -> 150,0.0
+2024-02-23,roll,long_call 155 -> 170,1160.0
+2024-02-29,protect reset,protective_put 150 -> 165,0.0
+2024-02-29,roll,short_put 170 -> 190,640.0
+2024-03-20,roll,long_call 170 -> 180,866.25
+2024-03-28,protect reset,protective_put 165 -> 180,0.0
+2024-05-14,roll,short_put 190 -> 200,718.75
+2024-07-01,protect reset,protective_put 180 -> 190,0.0
+2024-07-02,roll,long_call 180 -> 195,707.5
+2024-07-15,protect reset,protective_put 190 -> 200,0.0
+2024-07-22,close (dte),,6508.0
+2024-08-06,open,+1C180 +1P170 -1P210,0.0
+2024-08-16,roll,short_put 210 -> 220,733.75
+2024-08-27,roll,long_call 180 -> 200,1428.75
+2024-08-30,protect reset,protective_put 170 -> 195,0.0
+2024-11-06,roll,long_call 200 -> 225,2221.25
+2024-11-06,roll,short_put 220 -> 255,1076.25
+2024-11-22,protect reset,protective_put 195 -> 220,0.0
+2025-01-17,roll,short_put 255 -> 265,913.75
+2025-01-21,roll,long_call 225 -> 245,920.0
+2025-01-28,protect reset,protective_put 220 -> 240,0.0
+2025-02-18,roll,long_call 245 -> 260,1281.25
+2025-04-21,close (dte),,3767.0

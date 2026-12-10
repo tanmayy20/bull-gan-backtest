@@ -1,19 +1,19 @@
 date,action,detail,pnl
 2010-01-25,open,+1C109 +1P109 -1P110 -1C111,0.0
-2010-02-04,close (stop),,-188.75
+2010-02-04,close (stop),,-102.17
 2010-02-05,open,+1C106 +1P105 -1P107 -1C108,0.0
 2010-02-08,close (stop),,-38.0
 2010-02-09,open,+1C106 +1P106 -1P107 -1C108,0.0
 2010-02-11,protect reset,protective_put 106 -> 107,0.0
 2010-02-16,protect reset,protective_put 107 -> 109,0.0
-2010-02-18,close (stop),,-69.0
+2010-02-18,close (stop),,-68.2
 2010-02-19,open,+1C110 +1P110 -1P111 -1C112,0.0
 2010-03-01,protect reset,protective_put 110 -> 111,0.0
 2010-03-05,protect reset,protective_put 111 -> 113,0.0
 2010-03-10,protect reset,protective_put 113 -> 114,0.0
 2010-03-16,protect reset,protective_put 114 -> 115,0.0
 2010-03-17,protect reset,protective_put 115 -> 116,0.0
-2010-03-23,close (stop),,-77.0
+2010-03-23,close (stop),,-76.2
 2010-05-10,open,+1C115 +1P115 -1P116 -1C118,0.0
 2010-05-12,protect reset,protective_put 115 -> 116,0.0
 2010-05-25,close (stop),,-105.75
@@ -85,7 +85,7 @@ date,action,detail,pnl
 2019-12-26,roll,long_call 286 -> 303,1317.75
 2020-01-15,protect reset,protective_put 278 -> 300,0.0
 2020-02-05,roll,short_put 313 -> 336,1112.5
-2020-03-12,close (stop),,-1260.5
+2020-03-12,close (stop),,-884.5
 2020-09-25,open,+1C285 +1P265 -1P339 -1C380,0.0
 2020-11-06,roll,short_put 339 -> 358,1210.75
 2020-11-13,roll,long_call 285 -> 317,2038.25

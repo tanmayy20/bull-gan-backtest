@@ -59,7 +59,7 @@ date,action,detail,pnl
 2021-09-21,open,+1C376 -1P376,0.0
 2021-11-03,roll,short_put 376 -> 401,1361.0
 2021-11-05,roll,long_call 376 -> 408,1804.75
-2022-07-06,close (missing data),,-7400.75
+2022-07-13,close (missing data),,-7755.5
 2023-08-21,open,+1C395 -1P400,0.0
 2023-12-11,roll,short_put 400 -> 420,2130.75
 2023-12-15,roll,long_call 395 -> 425,1414.75

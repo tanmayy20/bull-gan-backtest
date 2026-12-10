@@ -18,11 +18,14 @@ date,action,detail,pnl
 2008-10-06,close (stop),,-907.25
 2008-10-07,open,+1C102 +1P102 -1P103,0.0
 2008-11-12,close (stop),,-598.75
-2008-11-13,open,+1C90 +1P90 -1P90,0.0
-2009-01-02,protect reset,protective_put 90 -> 92,0.0
-2009-02-19,close (stop),,-830.0
-2009-02-20,open,+1C77 +1P77 -1P78,0.0
-2009-03-05,close (stop),,-558.75
+2008-12-24,open,+1C86 +1P86 -1P87,0.0
+2008-12-30,protect reset,protective_put 86 -> 88,0.0
+2008-12-31,protect reset,protective_put 88 -> 89,0.0
+2009-01-02,protect reset,protective_put 89 -> 92,0.0
+2009-01-02,roll,short_put 87 -> 93,338.75
+2009-02-17,close (stop),,-857.5
+2009-02-18,open,+1C78 +1P78 -1P79,0.0
+2009-03-05,close (stop),,-611.25
 2009-03-06,open,+1C68 +1P68 -1P69,0.0
 2009-03-10,protect reset,protective_put 68 -> 71,0.0
 2009-03-11,protect reset,protective_put 71 -> 72,0.0
@@ -50,18 +53,18 @@ date,action,detail,pnl
 2009-07-23,protect reset,protective_put 95 -> 97,0.0
 2009-07-27,protect reset,protective_put 97 -> 98,0.0
 2009-08-03,roll,long_call 90 -> 100,367.5
-2009-08-03,roll,short_put 95 -> 101,360.0
 2009-08-04,protect reset,protective_put 98 -> 100,0.0
+2009-08-04,roll,short_put 95 -> 101,382.5
 2009-08-13,protect reset,protective_put 100 -> 101,0.0
 2009-08-21,protect reset,protective_put 101 -> 102,0.0
 2009-08-27,protect reset,protective_put 102 -> 103,0.0
 2009-09-10,protect reset,protective_put 103 -> 104,0.0
 2009-09-15,protect reset,protective_put 104 -> 105,0.0
 2009-09-16,protect reset,protective_put 105 -> 107,0.0
-2009-09-16,roll,short_put 101 -> 107,380.0
+2009-09-22,roll,short_put 101 -> 107,367.5
 2009-10-14,roll,long_call 100 -> 109,450.0
 2009-10-14,protect reset,protective_put 107 -> 109,0.0
-2009-11-02,close (dte),,1303.75
+2009-11-02,close (dte),,1288.75
 2009-11-03,open,+1C104 +1P103 -1P105,0.0
 2009-11-04,protect reset,protective_put 103 -> 104,0.0
 2009-11-05,protect reset,protective_put 104 -> 106,0.0
@@ -207,7 +210,7 @@ date,action,detail,pnl
 2019-12-26,roll,short_put 309 -> 330,1080.25
 2020-01-09,protect reset,protective_put 260 -> 290,0.0
 2020-02-05,roll,long_call 295 -> 313,1120.25
-2020-03-12,close (stop),,-1474.25
+2020-03-12,close (stop),,-2180.66
 2020-03-13,open,+1C233 +1P210 -1P285,0.0
 2020-03-16,close (stop),,-2929.25
 2020-03-17,open,+1C210 +1P190 -1P271,0.0

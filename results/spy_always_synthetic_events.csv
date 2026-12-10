@@ -1,24 +1,19 @@
 date,action,detail,pnl
 2008-01-02,open,+1C151 -1P151,0.0
-2008-04-08,close (missing data),,-1167.5
-2008-04-09,open,+1C139 -1P139,0.0
-2008-10-08,close (missing data),,-3729.5
-2008-10-09,open,+1C101 -1P100,0.0
-2008-10-13,roll,long_call 101 -> 102,380.0
-2008-10-13,roll,short_put 100 -> 102,502.5
-2009-02-25,close (missing data),,-1711.25
-2009-02-26,open,+1C76 -1P76,0.0
-2009-03-23,roll,long_call 76 -> 82,390.0
-2009-03-23,roll,short_put 76 -> 82,296.25
-2009-04-29,roll,short_put 82 -> 88,296.25
+2008-09-29,close (missing data),,-3627.71
+2008-09-30,open,+1C122 -1P123,0.0
+2009-03-11,close (missing data),,-4616.9
+2009-03-12,open,+1C76 -1P76,0.0
+2009-03-23,roll,long_call 76 -> 82,480.0
+2009-04-09,roll,short_put 76 -> 86,331.25
 2009-05-04,roll,long_call 82 -> 91,397.5
-2009-05-19,roll,short_put 88 -> 91,303.75
-2009-07-20,roll,short_put 91 -> 95,342.5
-2009-08-03,roll,long_call 91 -> 101,340.0
-2009-09-08,roll,short_put 95 -> 103,345.0
-2009-10-14,roll,long_call 101 -> 109,420.0
-2009-10-14,roll,short_put 103 -> 109,383.5
-2009-11-02,close (dte),,2917.0
+2009-05-04,roll,short_put 86 -> 91,308.75
+2009-06-11,roll,short_put 91 -> 95,333.75
+2009-08-04,roll,long_call 91 -> 101,367.5
+2009-08-04,roll,short_put 95 -> 101,382.5
+2009-09-22,roll,short_put 101 -> 107,367.5
+2009-10-15,roll,long_call 101 -> 110,408.75
+2009-11-02,close (dte),,3029.5
 2009-11-03,open,+1C105 -1P105,0.0
 2009-12-22,roll,short_put 105 -> 112,435.0
 2010-01-04,roll,long_call 105 -> 113,397.5

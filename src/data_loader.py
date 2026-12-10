@@ -131,10 +131,13 @@ class OptionChain:
         mid = (bid + ask) / 2
         spread = ask - bid
         ok = (bid > 0) & (ask > 0) & (ask >= bid) & np.isfinite(d) & (np.abs(d) > 0.005)
-        ok &= (spread <= np.maximum(0.5 * mid, 0.20))
+        # absolute tolerances scale with the stock price, so they mean the same
+        # for split-adjusted history (AAPL ~$4 in 2008) as for SPY at $600
+        tick = 0.002 * spot if spot is not None else 0.20
+        ok &= (spread <= np.maximum(0.5 * mid, tick))
         if spot is not None:
             intrinsic = np.maximum(cp * (spot - self.strike[rows]), 0.0)
-            ok &= mid >= intrinsic - 0.5 * spread - 0.05
+            ok &= mid >= intrinsic - 0.5 * spread - 0.25 * tick
         return ok
 
     def select(self, day, exp, cp, target_delta: float, spot: float | None = None) -> Quote | None:
@@ -153,7 +156,8 @@ class OptionChain:
         rows = self._rows(day, exp, cp)
         if len(rows) == 0:
             return None
-        hit = rows[np.isclose(self.strike[rows], strike)]
+        # small tolerance: after a split, strikes are rounded (e.g. 600/7 -> 85.71)
+        hit = rows[np.abs(self.strike[rows] - strike) < 0.02]
         if len(hit) == 0 or not self._valid(hit[:1], cp, spot)[0]:
             return None
         return self._quote(hit[0])

@@ -26,8 +26,10 @@ def summarize(name: str, daily: pd.DataFrame, trades: pd.DataFrame) -> dict:
         "time_in_market": daily["in_position"].mean(),
         "avg_trade_ret": trades["ret_on_notional"].mean() if len(trades) else np.nan,
         "worst_trade_ret": trades["ret_on_notional"].min() if len(trades) else np.nan,
-        # total P&L divided by total capital put at risk across all trades
-        "ret_on_capital": trades["pnl"].sum() / trades["capital_at_risk"].sum() if len(trades) else np.nan,
+        # summed trade returns divided by summed capital at risk, both as a
+        # share of notional, so every trade counts equally whatever the price
+        "ret_on_capital": (trades["ret_on_notional"].sum()
+                           / (trades["capital_at_risk"] / trades["notional"]).sum()) if len(trades) else np.nan,
         "total_pnl_usd": trades["pnl"].sum() if len(trades) else 0.0,
         "stops": int((trades["reason"] == "stop").sum()) if len(trades) else 0,
         "rolls": int(trades["rolls"].sum()) if "rolls" in trades else 0,

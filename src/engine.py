@@ -30,6 +30,7 @@ class Leg:
     delta: float
     quote: Quote | None = None
     stale: int = 0
+    last_spot: float = float("nan")
 
 
 @dataclass
@@ -79,10 +80,12 @@ class Backtester:
         legs, debit, cost = [], 0.0, 0.0
         for s in specs:
             q = self.chain.select(day, exp, s.cp, s.delta, spot)
-            if q is None:
+            # skip the day if no strike is close enough to the target delta
+            # (thin chains, e.g. AVGO 2013, can't build the structure properly)
+            if q is None or abs(q.delta - s.delta) > p["delta_tol"]:
                 return None
             price, slip = self._fill(q, np.sign(s.qty))
-            legs.append(Leg(s, q.strike, price, q.mid, q.delta, q))
+            legs.append(Leg(s, q.strike, price, q.mid, q.delta, q, last_spot=spot))
             debit += s.qty * price * self.M
             cost += slip * abs(s.qty) * self.M
         pos = Position(
@@ -104,12 +107,13 @@ class Backtester:
         leg = pos.legs[i]
         s = leg.spec
         q = self.chain.select(day, pos.expiry, s.cp, s.delta, spot)
-        if q is None or np.isclose(q.strike, leg.strike):
+        if (q is None or np.isclose(q.strike, leg.strike)
+                or abs(q.delta - s.delta) > self.p["delta_tol"]):
             return False
         self._close_leg(pos, leg)
         price, slip = self._fill(q, int(np.sign(s.qty)))
         pos.costs += slip * abs(s.qty) * self.M
-        pos.legs[i] = Leg(s, q.strike, price, q.mid, q.delta, q)
+        pos.legs[i] = Leg(s, q.strike, price, q.mid, q.delta, q, last_spot=spot)
         return True
 
     def _unrealized(self, pos: Position) -> float:
@@ -177,7 +181,16 @@ class Backtester:
                         if q is not None:
                             leg.mark, leg.delta, leg.stale = q.mid, q.delta, 0
                         else:
+                            # No usable quote today: estimate the price from the
+                            # last mark and the stock move, but never below
+                            # intrinsic value (matters for deep-ITM legs in crashes).
                             leg.stale += 1
+                            intrinsic = max(leg.spec.cp * (spot - leg.strike), 0.0)
+                            est = leg.mark + leg.delta * (spot - leg.last_spot)
+                            leg.mark = max(intrinsic, est, 0.0)
+                            if intrinsic > 0 and leg.mark <= intrinsic * 1.001:
+                                leg.delta = float(leg.spec.cp)
+                        leg.last_spot = spot
                     dte = int((pos.expiry - np.datetime64(day, "D")).astype(int))
                     total = pos.realized + self._unrealized(pos)
                     base = pos.debit if pos.debit > 0 else pos.capital
@@ -185,7 +198,7 @@ class Backtester:
                         close_position(day, "dte", spot); exited_today = True
                     elif day == last:
                         close_position(day, "end", spot); exited_today = True
-                    elif any(l.stale > 5 for l in pos.legs):
+                    elif any(l.stale > 10 for l in pos.legs):
                         close_position(day, "missing data", spot); exited_today = True
                     elif p["use_stop"] and total <= -p["stop_loss"] * base:
                         close_position(day, "stop", spot); exited_today = True

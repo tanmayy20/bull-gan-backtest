@@ -2,7 +2,9 @@
 
 A backtest of the **Bull Gan** options strategy, a stock-replacement structure shared with me by a practitioner. It is compared with the two other stock-replacement trades from the same strategy note (Bullish Synthetic and ZEBRA) and with simply holding 100 shares.
 
-It uses **real historical option chains** (bid/ask, IV, Greeks) for **SPY (2008–2025)** and **QQQ (2011–2025)**.
+It uses **real historical option prices** (bid/ask and delta for every strike and expiry):
+- **Single stocks** (the strategy's intended use): **AAPL, MSFT, AVGO, GOOGL, JPM**, 2008 – Aug 2025, from OptionMetrics Ivy DB via WRDS
+- **ETFs:** **SPY** (2008–2025) and **QQQ** (2011–2025)
 
 ---
 
@@ -39,89 +41,125 @@ So the risk is defined, but the defined loss is large. Most of it is reached thr
 
 ---
 
-## 2. Method
-
-| Item | Choice |
-|---|---|
-| Data | Daily EOD option chains with bid/ask and vendor Greeks ([philippdubach/options-data](https://github.com/philippdubach/options-data), via the [lambdaclass/options_backtester](https://github.com/lambdaclass/options_backtester) `data-v1` mirror) |
-| Universe | SPY (Jan 2008 – Dec 2025), QQQ (Mar 2011 – Dec 2025) |
-| Strike selection | For each leg, the strike whose delta is closest to the target, in the expiry nearest 365 DTE (at least 270) |
-| Fills | Mid ± 25% of the bid/ask spread (buy above mid, sell below) |
-| Profit-taking roll | Leg profit ≥ 3.3% of notional (the note's "$1,000 on a ~$300 stock", scaled) **and** leg delta drifted ≥ 0.10 from target |
-| Data cleaning | Quotes with a zero bid, spread > 50% of mid, or price below intrinsic are rejected; the last good price is carried forward |
-| Sizing | One contract set at a time. Returns are on the 100-share notional at entry, summed rather than compounded |
-| Two test modes | **signal**: the note's entry filter (RSI threshold 40). **always**: re-enter the day after every exit, which isolates the structure from the timing |
-
-The 50% stop is tested both on and off.
-
----
-
-## 3. Results
+## 2. Results: single stocks
 
 ### A. Pure structure test: always invested, no stop
 
+This isolates the structure from the timing rules: each position is re-entered the day after the previous one exits.
+
+![stocks](results/stocks_bull_gan_vs_shares.png)
+
 | | Annual return | Max drawdown | Sharpe | Worst trade | Return on capital at risk |
 |---|---|---|---|---|---|
-| **QQQ** 100 shares | 19.2% | −42.9% | 0.88 | −15.7% | 15.1% |
-| QQQ Bullish synthetic | 18.8% | −38.2% | 0.88 | −30.8% | 11.4% |
-| QQQ ZEBRA | 13.0% | −39.2% | 0.85 | −30.5% | 30.8% |
-| QQQ **Bull Gan** | **18.1%** | −43.4% | **0.88** | −34.3% | **37.6%** |
-| QQQ Bull Gan Cover | 12.4% | −36.5% | 0.81 | −29.6% | 27.2% |
-| **SPY** 100 shares | 11.8% | −63.6% | 0.63 | −32.0% | 10.3% |
-| SPY Bullish synthetic | 11.5% | −63.3% | 0.61 | −27.5% | 8.2% |
-| SPY ZEBRA | 5.1% | −33.7% | 0.40 | −14.9% | 20.3% |
-| SPY **Bull Gan** | **9.2%** | **−36.0%** | 0.60 | −15.3% | **28.3%** |
-| SPY Bull Gan Cover | 6.8% | −33.4% | 0.54 | −22.1% | 20.2% |
-
-![qqq](results/equity_qqq_always_nostop.png)
-![spy](results/equity_spy_always_nostop.png)
+| AAPL 100 shares | 28.0% | −74.7% | 0.87 | −45.1% | 23.5% |
+| AAPL **Bull Gan** | **28.3%** | −75.9% | 0.82 | −49.2% | **66.0%** |
+| AAPL Bull Gan Cover | 15.6% | −44.5% | 0.76 | −35.7% | 40.2% |
+| MSFT 100 shares | 20.2% | −70.2% | 0.70 | −35.0% | 17.0% |
+| MSFT **Bull Gan** | 18.5% | −64.4% | 0.62 | −34.0% | 47.0% |
+| MSFT Bull Gan Cover | 10.3% | −49.4% | 0.52 | −26.8% | 28.6% |
+| AVGO 100 shares | 43.4% | −57.4% | 1.02 | −6.7% | 36.5% |
+| AVGO **Bull Gan** | 32.9% | −67.7% | 0.80 | −25.4% | 103.2% |
+| AVGO Bull Gan Cover | 15.5% | −40.2% | 0.70 | −20.3% | 47.7% |
+| GOOGL 100 shares | 16.9% | −79.3% | 0.56 | −49.4% | 14.2% |
+| GOOGL **Bull Gan** | 16.8% | −75.0% | 0.55 | −40.2% | 40.3% |
+| GOOGL Bull Gan Cover | 11.3% | −63.1% | 0.51 | −29.8% | 29.4% |
+| JPM 100 shares | 16.1% | −84.1% | 0.48 | −19.9% | 13.5% |
+| JPM **Bull Gan** | 13.8% | −82.8% | 0.37 | −29.7% | 33.6% |
+| JPM Bull Gan Cover | 10.7% | −63.8% | 0.40 | −29.3% | 27.0% |
+| **Average, 100 shares** | **24.9%** | **−73.1%** | 0.73 | | **20.9%** |
+| **Average, Bull Gan** | **22.1%** | **−73.2%** | 0.63 | | **58.0%** |
+| **Average, Bull Gan Cover** | **12.7%** | **−52.2%** | 0.58 | | **34.6%** |
 
 ### B. Rules as written: entry filter + 50% stop
 
-| | Annual return | Max drawdown | Sharpe | Worst trade | Trades | Stopped out |
-|---|---|---|---|---|---|---|
-| QQQ 100 shares | 13.7% | −36.1% | 0.72 | −17.6% | 14 | – |
-| QQQ Bull Gan | 9.2% | **−26.5%** | 0.65 | −7.8% | 19 | 8 |
-| QQQ Bull Gan Cover | 5.8% | −21.7% | 0.61 | −6.4% | 20 | 9 |
-| SPY 100 shares | 10.0% | −40.0% | 0.68 | −8.7% | 15 | – |
-| SPY Bull Gan | 3.4% | −32.5% | 0.32 | −7.6% | 20 | 12 |
-| SPY Bull Gan Cover | 2.0% | −23.9% | 0.27 | −6.5% | 24 | 16 |
+| | Annual return | Max drawdown | Worst trade | Trades | Stopped out |
+|---|---|---|---|---|---|
+| AAPL 100 shares | 12.7% | −56.2% | −50.3% | 13 | – |
+| AAPL Bull Gan | 5.2% | −96.4% | −13.8% | 25 | 19 |
+| MSFT 100 shares | 9.4% | −62.5% | −37.4% | 12 | – |
+| MSFT Bull Gan | 8.2% | −52.0% | −10.5% | 20 | 14 |
+| AVGO 100 shares | 25.4% | −68.1% | −36.0% | 13 | – |
+| AVGO Bull Gan | 13.5% | −53.8% | −11.7% | 20 | 15 |
+| GOOGL 100 shares | 10.4% | −77.1% | −51.2% | 14 | – |
+| GOOGL Bull Gan | 3.5% | −49.7% | −12.2% | 25 | 18 |
+| JPM 100 shares | 5.1% | −65.5% | −19.5% | 12 | – |
+| JPM Bull Gan | −0.3% | −73.9% | −12.6% | 23 | 19 |
+| **Average, 100 shares** | **12.6%** | | | | |
+| **Average, Bull Gan** | **6.0%** | | | | 85 of 113 (75%) |
 
-![qqq signal](results/equity_qqq_signal.png)
+![aapl](results/equity_aapl_signal_stocks.png)
 
-Full tables for every combination are in `results/summary_*.csv`. Every trade is in `results/*_trades.csv`, and every roll in `results/*_events.csv`.
+Equity curves for every stock are in `results/equity_*_stocks*.png`.
+
+---
+
+## 3. Results: ETFs (SPY, QQQ)
+
+| Always invested, no stop | Annual return | Max drawdown | Sharpe | Worst trade | Return on capital |
+|---|---|---|---|---|---|
+| QQQ 100 shares | 19.2% | −42.9% | 0.88 | −15.7% | 15.7% |
+| QQQ Bull Gan | 18.2% | −45.6% | 0.89 | −34.8% | 44.5% |
+| SPY 100 shares | 11.8% | −63.6% | 0.63 | −32.0% | 9.6% |
+| SPY Bull Gan | 8.1% | **−36.0%** | 0.53 | −20.2% | 26.9% |
+
+| Entry filter + 50% stop | Annual return | Max drawdown | Worst trade | Stopped out |
+|---|---|---|---|---|
+| QQQ 100 shares | 13.7% | −36.1% | −17.6% | – |
+| QQQ Bull Gan | 9.2% | −26.5% | −7.8% | 8 of 19 |
+| SPY 100 shares | 10.0% | −40.0% | −8.7% | – |
+| SPY Bull Gan | 3.4% | −32.5% | −7.6% | 12 of 20 |
+
+![qqq](results/equity_qqq_always_nostop.png)
 
 ---
 
 ## 4. Findings
 
-1. **The stock-replacement claim holds.** On QQQ, Bull Gan earned almost the same as holding the shares (18.1% vs 19.2% a year, same Sharpe) while risking about a third of the capital. That gives a return on capital at risk of 37.6% vs 15.1%.
-2. **The protection earns its cost in crashes.** On SPY, which includes 2008, Bull Gan's drawdown was −36% against −64% for the shares, for about 2.6 points a year less return.
-3. **"Defined risk" is still a large loss.** Because of the 2x zone, the capped loss is around a third of notional. Without a stop, the worst single QQQ trade lost 34% of notional, more than the shares' worst trade (−16%).
-4. **The 50% stop is the weakest rule.** It stopped out 40–65% of trades, usually in ordinary pullbacks that later recovered. It lowered drawdowns on QQQ but cut SPY returns from 5.4% to 3.4% a year in signal mode.
-5. **The covered call (Bull Gan Cover) costs more than it saves.** It reduced drawdowns by 3–9 points but cost 1.5–6 points a year of return.
-6. **The entry filter keeps you out of the market 25–50% of the time.** That lowers drawdowns but also lowers returns for every structure, including the shares.
+1. **The stock-replacement claim holds.** Across the five stocks, Bull Gan earned 22.1% a year against 24.9% for the shares, and matched them on AAPL and GOOGL. It needed far less capital: return on capital at risk averaged 58% vs 21%.
+2. **On single stocks, the protective put did not reduce crash risk.** Average maximum drawdown was the same as holding the shares (−73%). In 2008, the AAPL position lost 49% while the stock fell 54%. A 20-delta one-year put on a volatile stock sits far below the price, and the 2x zone between the put strikes speeds up losses before the put starts to help. **On SPY it did help:** −36% vs −64% drawdown. Index volatility is lower, so the put sits closer to the price.
+3. **The 50% stop is what limits each trade's loss, but it trades too often.** With the stop, no single-stock trade lost more than 14% of notional; the shares' worst trades lost 20–51%. But it closed 75% of trades, mostly in pullbacks that later recovered, and cut the average return from 12.6% to 6.0% a year. In this test the stop is applied mechanically, without the note's "no signs of reversal" judgement.
+4. **The covered call (Bull Gan Cover) is the most defensive version.** It cut average drawdowns from −73% to −52%, but it also cut returns from 22.1% to 12.7% a year.
+5. **The entry filter keeps you out of the market about half the time.** That lowers returns for every structure, including the shares.
+
+**In one line:** Bull Gan reproduces a stock's returns with about a third of the capital, but on single stocks its "defined risk" only works with an active stop, and the mechanical 50% stop costs about half the return.
 
 ---
 
-## 5. Limitations
+## 5. Method
 
-- **ETFs only.** The note targets single stocks such as AAPL, MSFT and AVGO. Free historical chains for those were not available, so results may differ for individual names, which are more volatile and have steeper skew.
-- **The data vendor isn't named** by the dataset, and its Greeks are used as given.
+| Item | Choice |
+|---|---|
+| Single-stock data | OptionMetrics Ivy DB US (WRDS): end-of-day best bid/offer and delta, 45–900 DTE. Licensed for academic use, so the data is not in this repo |
+| ETF data | [philippdubach/options-data](https://github.com/philippdubach/options-data), via the [lambdaclass/options_backtester](https://github.com/lambdaclass/options_backtester) `data-v1` mirror |
+| Strike selection | For each leg, the strike whose delta is closest to the target, in the expiry nearest 365 DTE (at least 270). A trade or roll is skipped if any leg would be more than 0.15 from its target delta |
+| Fills | Mid ± 25% of the bid/ask spread (buy above mid, sell below) |
+| Profit-taking roll | Leg profit ≥ 3.3% of notional (the note's "$1,000 on a ~$300 stock", scaled) **and** leg delta drifted ≥ 0.10 from target |
+| Data cleaning | Quotes with a zero bid, a spread wider than 50% of mid, or a price below intrinsic value are rejected. A missing quote is estimated from the stock move, and never below intrinsic value; OptionMetrics leaves delta blank for deep-ITM options trading at intrinsic |
+| Corporate actions | Prices and strikes are converted to current share units: AAPL (2014, 2020), GOOGL (2014 share-class split, 2022) and AVGO (2024) |
+| Sizing | One contract set at a time. Returns are on the 100-share notional at entry, summed rather than compounded |
+| Two test modes | **signal**: the note's entry filter (RSI threshold 40). **always**: re-enter the day after every exit |
+
+---
+
+## 6. Limitations
+
+- **Judgement calls had to be turned into fixed rules**: the RSI threshold of 40 (daily), the roll trigger, and the stop applied without the "no signs of reversal" condition. Different choices will change the results.
 - **Not modelled:** early assignment of short ITM puts (relevant before ex-dividend dates), commissions, and margin. "Capital at risk" means the maximum loss at expiry, not broker buying power.
-- **Judgement calls had to be turned into fixed rules**, such as the RSI threshold of 40 and the roll trigger. Different choices will change the results.
-- **QQQ is a hindsight winner**, so any long-biased structure looks good on it.
+- **Five stocks chosen with hindsight.** They are large, successful companies, so any long-biased structure looks good on them.
+- **Max drawdown is measured on summed returns per 100-share position.** For the stopped-out versions it can exceed −100%, meaning cumulative losses larger than one position's notional.
 
 ---
 
-## 6. How to run
+## 7. How to run
 
 ```bash
 conda create -n bullgan python=3.12 -y && conda activate bullgan
-pip install -r requirements.txt
-python scripts/download_data.py qqq spy               # ~1 GB
-python scripts/run_backtest.py                        # signal mode, 50% stop
-python scripts/run_backtest.py --mode always --no-stop --tag _nostop
+pip install -r requirements.txt wrds
+python scripts/download_data.py qqq spy                  # ETF data (~1 GB)
+python scripts/download_wrds.py                          # single stocks (needs a WRDS account)
+python scripts/run_backtest.py --tickers aapl msft avgo googl jpm --tag _stocks
+python scripts/run_backtest.py --tickers aapl msft avgo googl jpm --mode always --no-stop --tag _stocks_nostop
+python scripts/run_backtest.py                           # SPY + QQQ
 python scripts/make_charts.py
 ```
 

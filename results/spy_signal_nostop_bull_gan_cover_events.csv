@@ -100,7 +100,7 @@ date,action,detail,pnl
 2021-12-27,roll,long_call 384 -> 425,3096.75
 2021-12-27,roll,short_put 447 -> 484,1721.25
 2022-03-29,protect reset,protective_put 360 -> 403,0.0
-2022-07-18,close (dte),,-7373.25
+2022-07-18,close (dte),,-7369.84
 2023-08-18,open,+1C415 +1P390 -1P475 -1C510,0.0
 2023-12-13,roll,long_call 415 -> 455,1597.5
 2023-12-13,roll,short_put 475 -> 495,2248.0

@@ -7,7 +7,7 @@ date,action,detail,pnl
 2012-04-25,open,+1C59 +1P55 -1P68 -1C75,0.0
 2012-09-14,protect reset,protective_put 55 -> 62,0.0
 2012-09-14,roll,short_put 68 -> 71,325.0
-2013-01-28,close (dte),,28.75
+2013-01-28,close (dte),,28.6
 2013-06-25,open,+1C64 +1P60 -1P71 -1C78,0.0
 2013-07-11,roll,long_call 64 -> 69,341.0
 2013-07-15,protect reset,protective_put 60 -> 66,0.0
@@ -63,7 +63,10 @@ date,action,detail,pnl
 2018-03-09,protect reset,protective_put 145 -> 158,0.0
 2018-04-30,close (dte),,1468.5
 2018-10-09,open,+1C163 +1P154 -1P187 -1C205,0.0
-2018-12-24,close (missing data),,-3552.0
+2019-04-12,protect reset,protective_put 154 -> 168,0.0
+2019-04-23,roll,short_put 187 -> 193,951.5
+2019-07-10,protect reset,protective_put 168 -> 180,0.0
+2019-08-01,close (dte),,982.25
 2019-08-06,open,+1C167 +1P155 -1P191 -1C210,0.0
 2019-10-25,roll,long_call 167 -> 180,751.75
 2019-10-25,roll,short_put 191 -> 201,663.25
@@ -90,7 +93,7 @@ date,action,detail,pnl
 2021-09-21,open,+1C315 +1P300 -1P376 -1C425,0.0
 2021-11-03,roll,short_put 376 -> 401,1361.0
 2021-11-19,roll,long_call 315 -> 354,2975.5
-2022-06-16,close (missing data),,-7930.75
+2022-06-24,close (missing data),,-8161.44
 2023-08-21,open,+1C340 +1P315 -1P400 -1C445,0.0
 2023-12-08,roll,long_call 340 -> 370,1352.25
 2023-12-11,roll,short_put 400 -> 420,2130.75
