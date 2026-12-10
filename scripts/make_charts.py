@@ -120,6 +120,81 @@ def stocks_bar_chart():
     print("saved stocks_bull_gan_vs_shares.png")
 
 
+TICKERS_ALL = ["AAPL", "MSFT", "AVGO", "GOOGL", "JPM", "QQQ", "SPY"]
+METRICS = [("annual_return", "Annual return"), ("max_drawdown", "Max drawdown"),
+           ("sharpe", "Sharpe"), ("worst_trade_ret", "Worst trade"),
+           ("ret_on_capital", "Return on capital")]
+SHORT = {"stock": "Shares", "synthetic": "Synthetic", "zebra": "ZEBRA",
+         "bull_gan": "Bull Gan", "bull_gan_cover": "Cover"}
+
+
+def wins_grid(files: list[str]):
+    """For each ticker x metric: Bull Gan's value, whether it beat all four
+    alternatives, and the winner if not. Higher is better for every metric
+    (drawdown and worst trade are negative, so closer to zero wins)."""
+    d = pd.concat([pd.read_csv(RES / f"{f}.csv") for f in files if (RES / f"{f}.csv").exists()])
+    grid = []
+    for t in TICKERS_ALL:
+        x = d[d.ticker == t].set_index("strategy")
+        if x.empty:
+            continue
+        row = []
+        for col, _ in METRICS:
+            best = x[col].idxmax()
+            row.append((x.at["bull_gan", col], best == "bull_gan", best, x.at[best, col], col))
+        grid.append((t, row))
+    return grid
+
+
+def fmt(v, col):
+    return f"{v:.2f}" if col == "sharpe" else f"{v * 100:.1f}%"
+
+
+def wins_table_chart():
+    panels = [(["summary_always_stocks_nostop", "summary_always_nostop"], "Always invested, no stop (pure structure)"),
+              (["summary_signal_stocks", "summary_signal"], "Rules as written (entry filter + 50% stop)")]
+    fig, axes = plt.subplots(2, 1, figsize=(11, 7.6))
+    for ax, (files, title) in zip(axes, panels):
+        grid = wins_grid(files)
+        ax.axis("off")
+        cells, colors = [], []
+        for t, row in grid:
+            cells.append([t] + [fmt(v, c) if win else f"{fmt(v, c)}\n({SHORT[b]} {fmt(bv, c)})"
+                                for v, win, b, bv, c in row])
+            colors.append(["#ffffff"] + ["#C0DD97" if win else "#ffffff" for _, win, *_ in row])
+        tab = ax.table(cellText=cells, cellColours=colors, colLabels=["Ticker"] + [m for _, m in METRICS],
+                       cellLoc="center", bbox=[0, 0, 1, 0.9])
+        tab.auto_set_font_size(False)
+        tab.set_fontsize(9)
+        for (r, c), cell in tab.get_celld().items():
+            cell.set_edgecolor("#d0d0d0")
+            if r == 0:
+                cell.set_text_props(fontweight="bold")
+                cell.set_facecolor("#f1efe8")
+        ax.set_title(title, loc="left", fontsize=12, fontweight="bold")
+    fig.text(0.01, 0.005, "Green = Bull Gan best of all five strategies (shares, Synthetic, ZEBRA, Bull Gan, Cover). "
+             "Otherwise the winner is shown in brackets.", fontsize=9, color="#5f6368")
+    fig.tight_layout(rect=(0, 0.02, 1, 1))
+    fig.savefig(RES / "bull_gan_wins_table.png", dpi=150)
+    plt.close(fig)
+    print("saved bull_gan_wins_table.png")
+
+
+def wins_markdown() -> str:
+    out = []
+    for files, title in [(["summary_always_stocks_nostop", "summary_always_nostop"], "Always invested, no stop"),
+                         (["summary_signal_stocks", "summary_signal"], "Rules as written (filter + 50% stop)")]:
+        out.append(f"**{title}**\n")
+        out.append("| Ticker | " + " | ".join(m for _, m in METRICS) + " |")
+        out.append("|---|" + "---|" * len(METRICS))
+        for t, row in wins_grid(files):
+            cells = [f"✅ **{fmt(v, c)}**" if win else f"{fmt(v, c)} ({SHORT[b]} {fmt(bv, c)})"
+                     for v, win, b, bv, c in row]
+            out.append(f"| {t} | " + " | ".join(cells) + " |")
+        out.append("")
+    return "\n".join(out)
+
+
 if __name__ == "__main__":
     payoff_chart()
     for t in ["qqq", "spy"]:
@@ -129,3 +204,6 @@ if __name__ == "__main__":
         equity_chart(t, "always", "_stocks_nostop", f"{t.upper()}: always invested, no stop (pure structure test)")
         equity_chart(t, "signal", "_stocks", f"{t.upper()}: entry filter on, 50% stop (rules as written)")
     stocks_bar_chart()
+    wins_table_chart()
+    (RES / "bull_gan_wins_table.md").write_text(wins_markdown(), encoding="utf-8")
+    print("saved bull_gan_wins_table.md")

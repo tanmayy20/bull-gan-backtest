@@ -113,7 +113,23 @@ Equity curves for every stock are in `results/equity_*_stocks*.png`.
 
 ---
 
-## 4. Findings
+## 4. Where Bull Gan beat every alternative
+
+Each cell is Bull Gan's result. **Green (✅) means it was the best of all five strategies** (shares, Synthetic, ZEBRA, Bull Gan and Cover); otherwise the winner is shown in brackets. For drawdown and worst trade, closer to zero is better.
+
+![wins](results/bull_gan_wins_table.png)
+
+Bull Gan came first in **10 of 70** cells:
+- **Return on capital:** best on all 7 tickers in the pure-structure test, and on MSFT under the rules as written.
+- **Annual return:** best on AAPL (pure structure).
+- **Sharpe:** best on QQQ (pure structure).
+- **Never best on max drawdown or worst trade.** Bull Gan Cover or ZEBRA always protected better.
+
+Its clear edge is capital efficiency, not downside protection. A text version of the table is in [`results/bull_gan_wins_table.md`](results/bull_gan_wins_table.md).
+
+---
+
+## 5. Findings
 
 1. **The stock-replacement claim holds.** Across the five stocks, Bull Gan earned 22.1% a year against 24.9% for the shares, and matched them on AAPL and GOOGL. It needed far less capital: return on capital at risk averaged 58% vs 21%.
 2. **On single stocks, the protective put did not reduce crash risk.** Average maximum drawdown was the same as holding the shares (−73%). In 2008, the AAPL position lost 49% while the stock fell 54%. A 20-delta one-year put on a volatile stock sits far below the price, and the 2x zone between the put strikes speeds up losses before the put starts to help. **On SPY it did help:** −36% vs −64% drawdown. Index volatility is lower, so the put sits closer to the price.
@@ -125,7 +141,7 @@ Equity curves for every stock are in `results/equity_*_stocks*.png`.
 
 ---
 
-## 5. Method
+## 6. Method
 
 | Item | Choice |
 |---|---|
@@ -141,7 +157,7 @@ Equity curves for every stock are in `results/equity_*_stocks*.png`.
 
 ---
 
-## 6. Limitations
+## 7. Limitations
 
 - **Judgement calls had to be turned into fixed rules**: the RSI threshold of 40 (daily), the roll trigger, and the stop applied without the "no signs of reversal" condition. Different choices will change the results.
 - **Not modelled:** early assignment of short ITM puts (relevant before ex-dividend dates), commissions, and margin. "Capital at risk" means the maximum loss at expiry, not broker buying power.
@@ -150,7 +166,7 @@ Equity curves for every stock are in `results/equity_*_stocks*.png`.
 
 ---
 
-## 7. How to run
+## 8. How to run
 
 ```bash
 conda create -n bullgan python=3.12 -y && conda activate bullgan
